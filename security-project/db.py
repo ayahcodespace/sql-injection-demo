@@ -1,16 +1,18 @@
-import sqlite3
+import sqlite3                           #sqlite3 library.
 
-conn = sqlite3.connect("bank.db")
-cur = conn.cursor()
+conn = sqlite3.connect("bank.db")        #connect to database.
+cur = conn.cursor()                      #cursor to run commands.
 
 cur.execute("""CREATE TABLE IF NOT EXISTS users (
     username TEXT,
     password TEXT,
     balance INTEGER
-)""")
+)""")                                    #create users table.
 
-# بنمسح اللي فات عشان ميتكررش كل مرة
-cur.execute("DELETE FROM users")
+                                         
+cur.execute("DELETE FROM users")         #clear old rows.
+
+#add fake accounts. 
 
 cur.execute("INSERT INTO users VALUES ('ayah', 'ayah2020', 7000000)")
 cur.execute("INSERT INTO users VALUES ('ahmed','ahmed2021', 500000)")
@@ -21,7 +23,9 @@ cur.execute("INSERT INTO users VALUES ('jana', 'jana2013', 20000)")
 cur.execute("INSERT INTO users VALUES ('fatma', 'fatma2020', 40000)")
 cur.execute("INSERT INTO users VALUES ('nouh', 'nouh2029', 9000000)")
 
-conn.commit()
-conn.close()
 
+conn.commit()       #save changes.
+conn.close()        #close connection.
+
+#success message.
 print("The Database has been created Successfully!")
