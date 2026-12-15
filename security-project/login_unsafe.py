@@ -1,36 +1,36 @@
-import tkinter as tk
-import sqlite3
-from tkinter import messagebox
+import tkinter as tk                  #GUI library.
+import sqlite3                        #sqlite3 library(database). 
+from tkinter import messagebox        #alerts.
 
-def login():
-    user = entry_user.get()
-    pw = entry_pass.get()
+def login():                          #login function.
+    user = entry_user.get()           #read user input.
+    pw = entry_pass.get()             #read pw input.
 
-    db = sqlite3.connect("bank.db")
-    cur = db.cursor()
+    db = sqlite3.connect("bank.db")   #connect to the database.
+    cur = db.cursor()                 #cursor to run queries.
 
-    # VULNERABLE: user input is pasted straight into the SQL statement
-    query = "SELECT * FROM users WHERE username='" + user + "' AND password='" + pw + "'"
-    rows = cur.execute(query).fetchall()
-    db.close()
-
+    query = "SELECT * FROM users WHERE username='" + user + "' AND password='" + pw + "'"   #unsafe: user input inside the query.
+                                                    
+    rows = cur.execute(query).fetchall()     #run the query.
+    db.close()                               #close connection.
+ 
     if len(rows) > 0:
-        messagebox.showinfo("Login", "Welcome " + user)
+        messagebox.showinfo("Login", "Welcome " + user)               #login success.
     else:
-        messagebox.showerror("Login", "Wrong username or password")
+        messagebox.showerror("Login", "Wrong username or password")   #login failed.
 
-window = tk.Tk()
-window.title("Bank Login")
-window.geometry("300x200")
+window = tk.Tk()                  #create window.
+window.title("Bank Login")        #title.
+window.geometry("300x200")        #size.
 
-tk.Label(window, text="Username").pack()
-entry_user = tk.Entry(window)
-entry_user.pack()
+tk.Label(window, text="Username").pack()      #username label.
+entry_user = tk.Entry(window)                 #input box.
+entry_user.pack()                             #place it on the window.
 
-tk.Label(window, text="Password").pack()
-entry_pass = tk.Entry(window, show="*")
-entry_pass.pack()
+tk.Label(window, text="Password").pack()      #password label.
+entry_pass = tk.Entry(window, show="*")       #password input, hidden& show **.
+entry_pass.pack()                             #place it on the window.
 
-tk.Button(window, text="Login", command=login).pack()
+tk.Button(window, text="Login", command=login).pack()   #login button.
 
-window.mainloop()
+window.mainloop()                                       #run the window.
